@@ -6,15 +6,22 @@
     "${workspaceFolder}/Documents/Jobs/get-ajob-docs/xml_to_pdf-vehicle-maint-tech-spec/src"
   ],
   "cSpell.words": [
+    "compileall",
     "Dorman",
+    "Flowable",
+    "FONTNAME",
+    "FONTSIZE",
     "Freightliner",
     "FTBW",
     "FVACWFC",
     "Haldex",
+    "pagesizes",
     "pdfs",
     "PHXX",
     "Pushrod",
     "redef",
-    "reportlab"
+    "reportlab",
+    "ROWBACKGROUNDS",
+    "TEXTCOLOR"
   ]
 }

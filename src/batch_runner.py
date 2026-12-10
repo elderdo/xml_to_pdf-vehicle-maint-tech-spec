@@ -5,8 +5,9 @@ import argparse
 import sys
 from pathlib import Path
 
-# Prefer a package-relative import when this file is run as part of the
-# "src" package.  The fallback lets it also work when run as a normal script.
+# This module can be imported by tests as "src.batch_runner" or run directly as
+# a script.  Use the matching import style so both entry points find the PDF
+# conversion functions.
 try:
     from . import xml_to_pdf
 except ImportError:
@@ -87,11 +88,16 @@ def main() -> int:
     Returns:
         Zero after a successful conversion; one when input is missing or invalid.
     """
+    # Resolve paths from this script's location, not the shell's current folder.
+    # This keeps the default data/ and output/ folders correct even when the
+    # command is launched from somewhere else.
     project_root = Path(__file__).resolve().parent.parent
 
     parser = argparse.ArgumentParser(
         description="Batch-convert vehicle maintenance XML specs into PDFs."
     )
+    # These options let users choose different folders while retaining useful
+    # project defaults when they run the command without any options.
     parser.add_argument(
         "-i", "--input-dir",
         type=Path,
@@ -111,6 +117,8 @@ def main() -> int:
     )
     args = parser.parse_args()
 
+    # Keep expected input mistakes readable for users; other conversion errors
+    # still surface normally so they are not mistaken for a successful run.
     try:
         generated = convert_directory(args.input_dir, args.output_dir)
     except FileNotFoundError as exc:
@@ -121,6 +129,7 @@ def main() -> int:
         print(f"No XML files found in {args.input_dir}", file=sys.stderr)
         return 1
 
+    # A zero exit code tells shells and CI that conversion completed cleanly.
     print(f"Converted {len(generated)} XML spec(s) -> {args.output_dir}")
     if not args.no_verify:
         print_verification_report(generated)

@@ -76,6 +76,15 @@ class TestXmlParsingUnit(unittest.TestCase):
             with self.assertRaises(ET.ParseError):
                 parse_spec(bad_xml)
 
+    def test_parse_missing_vehicle_section_raises_clear_error(self) -> None:
+        """Explain that the required Vehicle section is missing from valid XML."""
+        with tempfile.TemporaryDirectory() as tmp:
+            xml_file = Path(tmp) / "missing_vehicle.xml"
+            xml_file.write_text("<MaintenanceSpec />", encoding="utf-8")
+
+            with self.assertRaisesRegex(ValueError, "Missing required <Vehicle> section"):
+                parse_spec(xml_file)
+
 
 class TestPdfGenerationIntegration(unittest.TestCase):
     """Integration tests for single-file and batch XML-to-PDF conversion."""
