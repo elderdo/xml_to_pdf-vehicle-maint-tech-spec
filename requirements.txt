@@ -1,1 +1,3 @@
+# ReportLab provides the tools this project uses to format and create PDF files.
+# List it here so pip installs it before the XML-to-PDF code is run.
 reportlab

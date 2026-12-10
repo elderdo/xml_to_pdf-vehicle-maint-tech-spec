@@ -32,6 +32,9 @@ jobs:
 
       # Install ReportLab and any future dependencies listed in requirements.txt.
       - name: Install dependencies
+        # "python -m pip" runs pip using the same Python selected by setup-python.
+        # "--upgrade" updates pip itself first. "-r requirements.txt" tells pip
+        # to install every package listed in the project's requirements file.
         run: python -m pip install --upgrade pip -r requirements.txt
 
       # Compile the files to catch syntax errors, even before tests run.
