@@ -14,7 +14,22 @@ except ImportError:
 
 
 def convert_directory(data_dir: Path, out_dir: Path) -> list[Path]:
-    """Convert all .xml files in data_dir into PDFs inside out_dir."""
+    """Convert every XML file in a folder to a PDF.
+
+    This function separates directory and file handling from the command-line
+    interface.  Keeping it separate makes the same conversion logic reusable
+    by scripts and tests.
+
+    Args:
+        data_dir: Folder that contains the XML maintenance specifications.
+        out_dir: Folder where the generated PDF files will be written.
+
+    Returns:
+        A list of the PDF paths created during the conversion.
+
+    Raises:
+        FileNotFoundError: If ``data_dir`` does not exist or is not a folder.
+    """
     # Raise a clear error instead of silently continuing with a bad folder.
     if not data_dir.is_dir():
         raise FileNotFoundError(f"Input directory not found: {data_dir}")
@@ -40,7 +55,15 @@ def convert_directory(data_dir: Path, out_dir: Path) -> list[Path]:
 
 
 def print_verification_report(pdfs: list[Path]) -> None:
-    """Print a summary table of generated PDF files and validate PDF headers."""
+    """Print file sizes and verify that each PDF starts with a PDF header.
+
+    The header check is a small safety check.  It does not prove that every
+    page is valid, but it quickly identifies empty or incorrectly written
+    files.
+
+    Args:
+        pdfs: Paths to the PDF files that should appear in the report.
+    """
     # A PDF normally begins with "%PDF-", so checking these first bytes helps
     # catch an empty or incorrectly generated file.
     print(f"\n{'PDF File':<28} {'Size (Bytes)':>14} {'Header':>10}")
@@ -55,6 +78,15 @@ def print_verification_report(pdfs: list[Path]) -> None:
 
 
 def main() -> int:
+    """Read command-line options, run the batch conversion, and show results.
+
+    The function acts as the program's coordinator: it defines user-facing
+    options, calls the conversion function, handles expected errors, and
+    chooses an exit code for the operating system.
+
+    Returns:
+        Zero after a successful conversion; one when input is missing or invalid.
+    """
     project_root = Path(__file__).resolve().parent.parent
 
     parser = argparse.ArgumentParser(

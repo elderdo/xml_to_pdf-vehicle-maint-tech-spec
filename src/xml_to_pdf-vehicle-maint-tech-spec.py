@@ -20,6 +20,23 @@ from reportlab.platypus import (
 
 
 def parse_spec(xml_path: Path) -> dict:
+    """Read an XML maintenance specification into a Python dictionary.
+
+    ElementTree parses the XML structure, and this function extracts only the
+    fields needed by the PDF builder.  A dictionary provides a simple format
+    that both the PDF code and future tests can use.
+
+    Args:
+        xml_path: Path to the XML file that should be parsed.
+
+    Returns:
+        A dictionary containing the specification ID, revision, effective date,
+        vehicle details, fluid requirements, and inspection tasks.
+
+    Raises:
+        xml.etree.ElementTree.ParseError: If the XML syntax is malformed.
+        OSError: If the XML file cannot be opened.
+    """
     tree = ET.parse(xml_path)
     root = tree.getroot()
 
@@ -57,6 +74,16 @@ def parse_spec(xml_path: Path) -> dict:
 
 
 def build_pdf(data: dict, pdf_path: Path) -> None:
+    """Create a formatted PDF document from parsed maintenance specification data.
+
+    ReportLab receives the pieces of a document in a list called ``story``.
+    Each piece is rendered into the PDF so that related information is grouped
+    into a readable title block and tables.
+
+    Args:
+        data: Parsed specification data returned by :func:`parse_spec`.
+        pdf_path: Destination path for the finished PDF file.
+    """
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
     doc = SimpleDocTemplate(
         str(pdf_path),
@@ -185,6 +212,16 @@ def build_pdf(data: dict, pdf_path: Path) -> None:
 
 
 def main() -> int:
+    """Validate command-line input and create one PDF from one XML file.
+
+    This entry point provides a convenient way to run the program directly.
+    It checks that enough arguments were supplied and that the XML file exists
+    before parsing it, which prevents confusing errors later in the workflow.
+
+    Returns:
+        Zero when the PDF is created; one when arguments are missing; two when
+        the requested XML file does not exist.
+    """
     if len(sys.argv) < 2:
         print("Usage: python src/xml_to_pdf.py <input.xml> [output.pdf]", file=sys.stderr)
         return 1

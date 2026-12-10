@@ -51,6 +51,7 @@ class TestXmlParsingUnit(unittest.TestCase):
     """Unit tests for parse_spec()."""
 
     def test_parse_valid_spec_extracts_all_sections(self) -> None:
+        """Verify that valid XML fields are placed into the expected dictionary."""
         with tempfile.TemporaryDirectory() as tmp:
             xml_file = Path(tmp) / "valid.xml"
             xml_file.write_text(SAMPLE_XML, encoding="utf-8")
@@ -67,6 +68,7 @@ class TestXmlParsingUnit(unittest.TestCase):
             self.assertEqual(parsed["tasks"][0]["priority"], "CRITICAL")
 
     def test_parse_malformed_xml_raises_parse_error(self) -> None:
+        """Verify that malformed XML raises an ElementTree parsing error."""
         with tempfile.TemporaryDirectory() as tmp:
             bad_xml = Path(tmp) / "broken.xml"
             bad_xml.write_text("<MaintenanceSpec><Unclosed></MaintenanceSpec>", encoding="utf-8")
@@ -79,6 +81,7 @@ class TestPdfGenerationIntegration(unittest.TestCase):
     """Integration tests for single-file and batch XML-to-PDF conversion."""
 
     def test_build_pdf_creates_non_empty_valid_pdf(self) -> None:
+        """Verify that PDF generation creates a real, non-empty PDF file."""
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             xml_file = tmp_path / "spec.xml"
@@ -94,6 +97,7 @@ class TestPdfGenerationIntegration(unittest.TestCase):
                 self.assertEqual(f.read(5), b"%PDF-")
 
     def test_batch_convert_directory_processes_sample_data(self) -> None:
+        """Verify that every XML fixture produces a PDF in the batch workflow."""
         sample_data_dir = PROJECT_ROOT / "data"
         if not sample_data_dir.is_dir():
             self.skipTest("Sample data/ directory not present")
@@ -110,6 +114,7 @@ class TestPdfGenerationIntegration(unittest.TestCase):
                     self.assertEqual(f.read(5), b"%PDF-")
 
     def test_batch_convert_missing_directory_raises_error(self) -> None:
+        """Verify that batch conversion rejects an input folder that is missing."""
         with tempfile.TemporaryDirectory() as tmp:
             missing = Path(tmp) / "does_not_exist"
             with self.assertRaises(FileNotFoundError):

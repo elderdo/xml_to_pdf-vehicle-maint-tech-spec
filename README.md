@@ -1,5 +1,7 @@
 # xml-to-pdf-maintenance-specs
 
+[![CI](https://github.com/elderdo/xml_to_pdf-vehicle-maint-tech-spec/actions/workflows/ci.yml/badge.svg)](https://github.com/elderdo/xml_to_pdf-vehicle-maint-tech-spec/actions/workflows/ci.yml)
+
 A Python-driven XML-to-PDF technical specification generator for fleet vehicle maintenance work orders. Built with Python's standard library (xml.etree.ElementTree, unittest, pathlib) and reportlab, accompanied by thin Bash wrapper scripts and automated unit/integration tests.
 
 Project Structure
