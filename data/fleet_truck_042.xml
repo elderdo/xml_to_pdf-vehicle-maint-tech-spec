@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MaintenanceSpec specId="SPEC-2026-042" revision="3.2" effectiveDate="2026-12-01">
+    <Vehicle>
+        <UnitNumber>TRK-042</UnitNumber>
+        <Make>Freightliner</Make>
+        <Model>M2 106 Medium Duty</Model>
+        <Year>2023</Year>
+        <VIN>1FVACWFC5PHXX0421</VIN>
+        <Engine>Cummins B6.7 Diesel (260 HP)</Engine>
+        <ServiceIntervalMiles>15000</ServiceIntervalMiles>
+    </Vehicle>
+    <FluidsAndCapacities>
+        <Item code="ENG-OIL">
+            <System>Engine Crankcase</System>
+            <Specification>SAE 15W-40 API CK-4 Synthetic Blend</Specification>
+            <Capacity>18.0 Quarts (with filter)</Capacity>
+            <TorqueSpec>Drain Plug: 37 ft-lbs</TorqueSpec>
+        </Item>
+        <Item code="TRANS-FLD">
+            <System>Allison 2500 RDS Transmission</System>
+            <Specification>TES 668 Approved Synthetic ATF</Specification>
+            <Capacity>14.5 Quarts (service fill)</Capacity>
+            <TorqueSpec>Pan Bolts: 18 ft-lbs</TorqueSpec>
+        </Item>
+        <Item code="COOLANT">
+            <System>Cooling System</System>
+            <Specification>OAT Extended Life Coolant (50/50 Premix)</Specification>
+            <Capacity>26.0 Quarts</Capacity>
+            <TorqueSpec>Pressure Cap: 15 PSI</TorqueSpec>
+        </Item>
+    </FluidsAndCapacities>
+    <InspectionChecklist>
+        <Task priority="CRITICAL" code="BRK-01">
+            <Component>Air Brake Chamber Pushrod Travel</Component>
+            <Procedure>Measure stroke at 90-100 PSI reservoir pressure; verify within readjustment limit.</Procedure>
+            <Tolerance>Max 1.75 in (Type 20 Long-Stroke)</Tolerance>
+        </Task>
+        <Task priority="HIGH" code="TIR-02">
+            <Component>Steer &amp; Drive Axle Tire Inflation / Tread</Component>
+            <Procedure>Check cold inflation pressure and inspect tread depth across 3 grooves.</Procedure>
+            <Tolerance>Steer: 110 PSI (min 4/32 in) | Drive: 100 PSI (min 2/32 in)</Tolerance>
+        </Task>
+        <Task priority="STANDARD" code="EXH-03">
+            <Component>DPF &amp; Aftertreatment Sensor Harness</Component>
+            <Procedure>Inspect differential pressure lines for soot leaks and verify heat shielding.</Procedure>
+            <Tolerance>Zero exhaust leakage; &lt; 2.5 kPa idle delta-P</Tolerance>
+        </Task>
+    </InspectionChecklist>
+</MaintenanceSpec>

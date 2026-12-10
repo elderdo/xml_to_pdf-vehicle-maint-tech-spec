@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MaintenanceSpec specId="SPEC-2026-108" revision="1.4" effectiveDate="2026-11-15">
+    <Vehicle>
+        <UnitNumber>VAN-108</UnitNumber>
+        <Make>Ford</Make>
+        <Model>Transit 350 HD Cargo</Model>
+        <Year>2024</Year>
+        <VIN>1FTBW3X88RKA10892</VIN>
+        <Engine>3.5L EcoBoost V6</Engine>
+        <ServiceIntervalMiles>7500</ServiceIntervalMiles>
+    </Vehicle>
+    <FluidsAndCapacities>
+        <Item code="ENG-OIL">
+            <System>Engine Crankcase</System>
+            <Specification>SAE 5W-30 Full Synthetic (WSS-M2C961-A1)</Specification>
+            <Capacity>6.0 Quarts (with filter)</Capacity>
+            <TorqueSpec>Drain Plug: 20 ft-lbs</TorqueSpec>
+        </Item>
+        <Item code="BRK-FLD">
+            <System>Hydraulic Brake System</System>
+            <Specification>DOT 4 LV High Performance</Specification>
+            <Capacity>1.1 Quarts</Capacity>
+            <TorqueSpec>Bleeder Screws: 106 in-lbs</TorqueSpec>
+        </Item>
+    </FluidsAndCapacities>
+    <InspectionChecklist>
+        <Task priority="CRITICAL" code="BRK-10">
+            <Component>Front &amp; Rear Disc Brake Pad Thickness</Component>
+            <Procedure>Measure inner and outer friction material thickness on all four corners.</Procedure>
+            <Tolerance>Minimum 3.0 mm pad lining remaining</Tolerance>
+        </Task>
+        <Task priority="STANDARD" code="SUS-12">
+            <Component>Front Strut &amp; Ball Joint Play</Component>
+            <Procedure>Unload front suspension and check radial/axial play with dial indicator.</Procedure>
+            <Tolerance>0.00 in axial play</Tolerance>
+        </Task>
+    </InspectionChecklist>
+</MaintenanceSpec>

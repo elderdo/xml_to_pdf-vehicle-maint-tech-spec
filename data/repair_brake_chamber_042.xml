@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MaintenanceSpec specId="PROC-2026-201" revision="2.1" effectiveDate="2026-12-09" category="CORRECTIVE_REPAIR">
+    <Vehicle>
+        <UnitNumber>TRK-042</UnitNumber>
+        <Make>Freightliner</Make>
+        <Model>M2 106 Medium Duty</Model>
+        <Year>2023</Year>
+        <VIN>1FVACWFC5PHXX0421</VIN>
+        <Engine>Cummins B6.7 Diesel (260 HP)</Engine>
+        <EstimatedLaborHours>2.5</EstimatedLaborHours>
+    </Vehicle>
+    <RequiredParts>
+        <Part partNumber="MGM-3430051" qty="1" unitCost="118.50">
+            <Description>Type 30/30 Sealed Spring Brake Chamber (Long Stroke)</Description>
+            <Manufacturer>MGM Brakes</Manufacturer>
+            <BinLocation>Aisle-04-B2</BinLocation>
+        </Part>
+        <Part partNumber="HAL-40010211" qty="1" unitCost="89.00">
+            <Description>Automatic Slack Adjuster (1.5 in - 28 Spline, 5.5 in Arm)</Description>
+            <Manufacturer>Haldex</Manufacturer>
+            <BinLocation>Aisle-04-C1</BinLocation>
+        </Part>
+        <Part partNumber="BW-278598N" qty="2" unitCost="14.25">
+            <Description>3/8 in NPT Swivel Air Brake Hose Assembly (36 in)</Description>
+            <Manufacturer>Bendix</Manufacturer>
+            <BinLocation>Aisle-02-A4</BinLocation>
+        </Part>
+        <Part partNumber="DOR-610-420" qty="2" unitCost="3.40">
+            <Description>Clevis Pin &amp; Cotter Pin Kit (1/2 in &amp; 1/4 in)</Description>
+            <Manufacturer>Dorman HD</Manufacturer>
+            <BinLocation>Bin-HW-19</BinLocation>
+        </Part>
+    </RequiredParts>
+    <RepairProcedures>
+        <Step number="1" safetyLevel="CRITICAL">
+            <Title>Wheel Chocking &amp; Spring Brake Caging</Title>
+            <Instruction>Chock steer axle wheels securely. Release parking brake valve to supply air, insert caging bolt into rear spring chamber, and torque caging nut until power spring is fully compressed.</Instruction>
+            <TorqueSpec>Max 50 ft-lbs on caging nut (do not use impact wrench)</TorqueSpec>
+            <Verification>Confirm pushrod is fully retracted and mechanical lock is engaged.</Verification>
+        </Step>
+        <Step number="2" safetyLevel="HIGH">
+            <Title>Air Line &amp; Chamber Removal</Title>
+            <Instruction>Exhaust system air pressure completely. Label and disconnect service and emergency 3/8 in air hoses. Remove clevis pins from slack adjuster and unbolt chamber mounting nuts.</Instruction>
+            <TorqueSpec>N/A - Disassembly</TorqueSpec>
+            <Verification>Inspect mounting bracket for hairline fractures or elongated stud holes.</Verification>
+        </Step>
+        <Step number="3" safetyLevel="HIGH">
+            <Title>Slack Adjuster &amp; New Chamber Installation</Title>
+            <Instruction>Slide new Haldex slack adjuster onto S-cam splines with grease fitting accessible. Mount Type 30/30 chamber to bracket and cut new pushrod to match old clevis length.</Instruction>
+            <TorqueSpec>Mounting Nuts: 135-150 ft-lbs | Locknut: 45 ft-lbs</TorqueSpec>
+            <Verification>Verify 90-degree angle between pushrod and slack adjuster arm when applied.</Verification>
+        </Step>
+        <Step number="4" safetyLevel="CRITICAL">
+            <Title>Uncaging, Leak Check &amp; Stroke Measurement</Title>
+            <Instruction>Pressurize air tanks to 100 PSI, remove caging bolt, and stow in side pocket. Apply full service brake and inspect all fittings with leak-detection solution.</Instruction>
+            <TorqueSpec>Air Fittings: 18-22 ft-lbs (with thread sealant)</TorqueSpec>
+            <Verification>Zero soap bubbles; applied pushrod stroke between 1.25 in and 1.75 in.</Verification>
+        </Step>
+    </RepairProcedures>
+</MaintenanceSpec>
