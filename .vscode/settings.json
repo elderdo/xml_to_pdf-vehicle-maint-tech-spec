@@ -8,6 +8,7 @@
   "cSpell.words": [
     "compileall",
     "Dorman",
+    "etree",
     "Flowable",
     "FONTNAME",
     "FONTSIZE",
@@ -16,12 +17,14 @@
     "FVACWFC",
     "Haldex",
     "pagesizes",
+    "pathlib",
     "pdfs",
     "PHXX",
     "Pushrod",
     "redef",
     "reportlab",
     "ROWBACKGROUNDS",
-    "TEXTCOLOR"
+    "TEXTCOLOR",
+    "venv"
   ]
 }
