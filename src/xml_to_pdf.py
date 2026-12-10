@@ -1,18 +1,24 @@
 #!/usr/bin/env python3
 """Convert vehicle maintenance XML technical specifications into formatted PDFs."""
 
+# These standard-library modules read command-line arguments, parse XML,
+# create portable file paths, format the generated timestamp, and describe
+# the expected dictionary fields for static type checking.
 import sys
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 from typing import TypedDict
 
-# ReportLab supplies the page, text, color, and table-building tools used below
-# to arrange the maintenance information and save it as a PDF.
+# ReportLab's colors and LETTER page size control the PDF's appearance and
+# paper dimensions. Its styles and inch unit make text and spacing consistent.
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import LETTER
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import inch
+
+# These flowable objects are the building blocks placed into the PDF:
+# paragraphs for text, spacers for gaps, and tables for structured information.
 from reportlab.platypus import (
     Flowable,
     Paragraph,

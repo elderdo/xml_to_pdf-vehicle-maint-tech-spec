@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Unit and integration tests for the XML-to-PDF maintenance spec pipeline."""
 
+# These standard-library modules let the tests adjust Python's import path,
+# create temporary test files, run assertions, check XML parse errors, and
+# construct filesystem paths safely.
 import sys
 import tempfile
 import unittest
@@ -13,6 +16,9 @@ SRC_DIR = PROJECT_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
+# Import the same functions that the application uses so tests can verify
+# directory conversion, XML parsing, and PDF creation. E402 is expected here:
+# src/ must be added to sys.path above before these project imports can work.
 from batch_runner import convert_directory  # noqa: E402
 from xml_to_pdf import build_pdf, parse_spec  # noqa: E402
 

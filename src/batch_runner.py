@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Batch-convert XML maintenance specs to PDF and verify generated outputs."""
 
+# These standard-library tools handle the command-line options, error output,
+# and filesystem paths used by the batch workflow.
 import argparse
 import sys
 from pathlib import Path
 
-# This module can be imported by tests as "src.batch_runner" or run directly as
-# a script.  Use the matching import style so both entry points find the PDF
-# conversion functions.
+# The batch runner relies on xml_to_pdf for parsing XML and creating each PDF.
+# The relative import is for package use (for example, in tests); the fallback
+# is for running this file directly with "python src/batch_runner.py".
 try:
     from . import xml_to_pdf
 except ImportError:
