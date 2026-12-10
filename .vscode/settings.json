@@ -4,5 +4,17 @@
   // when the workspace root is set to C:\Users\Douglas.
   "python.analysis.extraPaths": [
     "${workspaceFolder}/Documents/Jobs/get-ajob-docs/xml_to_pdf-vehicle-maint-tech-spec/src"
+  ],
+  "cSpell.words": [
+    "Dorman",
+    "Freightliner",
+    "FTBW",
+    "FVACWFC",
+    "Haldex",
+    "pdfs",
+    "PHXX",
+    "Pushrod",
+    "redef",
+    "reportlab"
   ]
 }

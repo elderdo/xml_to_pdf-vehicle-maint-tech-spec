@@ -32,7 +32,8 @@
     <InspectionChecklist>
         <Task priority="CRITICAL" code="BRK-01">
             <Component>Air Brake Chamber Pushrod Travel</Component>
-            <Procedure>Measure stroke at 90-100 PSI reservoir pressure; verify within readjustment limit.</Procedure>
+            <Procedure>Measure stroke at 90-100 PSI reservoir pressure; verify within readjustment
+                limit.</Procedure>
             <Tolerance>Max 1.75 in (Type 20 Long-Stroke)</Tolerance>
         </Task>
         <Task priority="HIGH" code="TIR-02">
