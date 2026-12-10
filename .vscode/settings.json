@@ -1,0 +1,8 @@
+{
+  // Add project src/ folders to Pylance's import search path so VS Code resolves
+  // local module imports (like `from xml_to_pdf import ...`) without red squiggles
+  // when the workspace root is set to C:\Users\Douglas.
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/Documents/Jobs/get-ajob-docs/xml_to_pdf-vehicle-maint-tech-spec/src"
+  ]
+}

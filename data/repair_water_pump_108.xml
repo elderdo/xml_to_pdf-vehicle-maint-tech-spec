@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MaintenanceSpec specId="PROC-2026-108" revision="1.0" effectiveDate="2026-12-10">
+    <Vehicle>
+        <UnitNumber>VAN-108</UnitNumber>
+        <Make>Ford</Make>
+        <Model>Transit 350 HD Cargo</Model>
+        <Year>2024</Year>
+        <VIN>1FTBW3X88RKA10892</VIN>
+        <Engine>3.5L EcoBoost V6</Engine>
+        <EstimatedLaborHours>3.0</EstimatedLaborHours>
+    </Vehicle>
+    <FluidsAndCapacities>
+        <Item code="COOLANT">
+            <System>Engine Cooling System</System>
+            <Specification>Ford WSS-M97B57-A2 or equivalent</Specification>
+            <Capacity>12.5 Quarts</Capacity>
+            <TorqueSpec>Water pump bolts: 89 in-lbs</TorqueSpec>
+        </Item>
+    </FluidsAndCapacities>
+    <InspectionChecklist>
+        <Task priority="CRITICAL" code="WTR-01">
+            <Component>Water Pump</Component>
+            <Procedure>Check for coolant seepage and verify pump pulley for smooth operation.</Procedure>
+            <Tolerance>No visible leaks or bearing play</Tolerance>
+        </Task>
+    </InspectionChecklist>
+</MaintenanceSpec>
