@@ -18,12 +18,16 @@
     "Haldex",
     "pagesizes",
     "pathlib",
+    "pathnames",
     "pdfs",
     "PHXX",
     "Pushrod",
+    "pytest",
     "redef",
     "reportlab",
     "ROWBACKGROUNDS",
+    "subfolders",
+    "subshell",
     "TEXTCOLOR",
     "venv"
   ]
